@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miya Lab — Independent AI &amp; Software Experiments</title>
+<meta name="description" content="Miya Lab is an independent, self-funded lab in Osaka, Japan building small AI, web automation and developer-productivity tools.">
+<meta name="theme-color" content="#1f2470">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Miya Lab — Independent AI &amp; Software Experiments">
+<meta property="og:description" content="An independent, self-funded lab in Osaka, Japan building small AI, web automation and developer-productivity tools.">
+<meta property="og:image" content="logo.png">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<style>
+  :root{
+    --navy:#1f2470;
+    --navy-deep:#151a4f;
+    --amber:#f5a800;
+    --ink:#1a1c2b;
+    --muted:#5d6178;
+    --line:#e6e7ef;
+    --bg:#ffffff;
+    --soft:#f7f8fc;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--navy);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:10}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);letter-spacing:.01em}
+  .brand img{width:30px;height:30px;display:block}
+  .nav-links{display:flex;gap:22px;font-size:14px;color:var(--muted)}
+  .nav-links a{color:var(--muted)}
+  .nav-links a:hover{color:var(--navy);text-decoration:none}
+
+  .hero{padding:76px 0 56px;background:
+    radial-gradient(1000px 380px at 12% -10%, rgba(31,36,112,.07), transparent 70%),
+    radial-gradient(700px 320px at 95% 0%, rgba(245,168,0,.10), transparent 70%);}
+  .hero-grid{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+  .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:700;margin:0 0 14px}
+  h1{font-size:clamp(30px,5vw,46px);line-height:1.2;margin:0 0 18px;color:var(--navy);letter-spacing:-.015em}
+  .lead{font-size:clamp(16px,2.2vw,19px);color:var(--muted);max-width:560px;margin:0 0 28px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-block;padding:11px 20px;border-radius:8px;font-size:15px;font-weight:600;border:1px solid transparent}
+  .btn-primary{background:var(--navy);color:#fff}
+  .btn-primary:hover{background:var(--navy-deep);text-decoration:none}
+  .btn-ghost{border-color:var(--line);color:var(--navy)}
+  .btn-ghost:hover{border-color:var(--navy);text-decoration:none}
+  .hero-logo{width:190px;height:190px;display:block;border-radius:24px}
+
+  section{padding:56px 0}
+  section.alt{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 26px;font-weight:700}
+  h3{font-size:18px;margin:0 0 8px;color:var(--navy)}
+  p{margin:0 0 14px}
+  .about p{font-size:17px;max-width:720px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+  .card p{font-size:14.5px;color:var(--muted);margin:0}
+  .card .dot{width:9px;height:9px;border-radius:50%;background:var(--amber);display:inline-block;margin-bottom:14px}
+  .card:nth-child(2n) .dot{background:var(--navy)}
+
+  .work{display:grid;gap:14px}
+  .work-item{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .work-item span.k{font-size:12px;font-weight:700;color:var(--amber);letter-spacing:.08em;min-width:56px;padding-top:3px}
+  .work-item p{margin:0;font-size:14.5px;color:var(--muted)}
+  .work-item strong{color:var(--ink);display:block;font-size:15px;margin-bottom:2px}
+  .note{font-size:13.5px;color:var(--muted);margin-top:18px}
+
+  .contact-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:start}
+  .contact-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+  .contact-box .label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .contact-box .value{font-size:16px;font-weight:600;word-break:break-all}
+  .contact-box + .contact-box{margin-top:14px}
+
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:13px}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  @media (max-width:640px){
+    .hero{padding:52px 0 40px}
+    .hero-grid{grid-template-columns:1fr;gap:26px}
+    .hero-logo{width:120px;height:120px;border-radius:18px;order:-1}
+    .nav-links{gap:14px;font-size:13px}
+    .contact-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="logo.png" alt="Miya Lab logo">Miya Lab</a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#focus">Focus</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Independent lab · Osaka, Japan</p>
+        <h1>Small, working tools for AI and the web.</h1>
+        <p class="lead">Miya Lab is an independent, self-funded lab. We build modest, practical software — automation, developer tooling and AI-assisted workflows — and publish what is ready to be seen.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#work">See what we build</a>
+          <a class="btn btn-ghost" href="mailto:team@miya91.dpdns.org">Get in touch</a>
+        </div>
+      </div>
+      <img class="hero-logo" src="logo.png" alt="Miya Lab">
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap about">
+      <h2>About</h2>
+      <p>Miya Lab was founded in 2026 and works out of Osaka, Japan. It is deliberately small: a founder-led lab that turns everyday friction into small pieces of software — a pipeline that saves an hour a week, a tool that makes a repetitive task repeatable, a prototype that answers one question well.</p>
+      <p>We favour working code over decks, keep costs near zero, and only describe work we have actually done. Most of it is early-stage, and some of it stays a private experiment; the parts that are useful to others are shared on GitHub.</p>
+    </div>
+  </section>
+
+  <section id="focus" class="alt">
+    <div class="wrap">
+      <h2>What we focus on</h2>
+      <div class="cards">
+        <div class="card">
+          <span class="dot"></span>
+          <h3>AI-assisted workflows</h3>
+          <p>Wiring language models into real, repetitive tasks: reading, sorting, summarising and drafting, with a human still making the decision.</p>
+        </div>
+        <div class="card">
+          <span class="dot"></span>
+          <h3>Web automation</h3>
+          <p>Small, reliable scripts and services that gather public information and move it where it is needed — without depending on fragile manual steps.</p>
+        </div>
+        <div class="card">
+          <span class="dot"></span>
+          <h3>Developer &amp; productivity tools</h3>
+          <p>Internal utilities and assistants that shorten the distance between an idea and the next action, for one person or a very small team.</p>
+        </div>
+        <div class="card">
+          <span class="dot"></span>
+          <h3>Applied experiments</h3>
+          <p>Bounded prototypes that test one question at a time, written up honestly — including the ones that do not work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Selected work</h2>
+      <div class="work">
+        <div class="work-item">
+          <span class="k">MAIL</span>
+          <div>
+            <strong>Mail-to-API bridge</strong>
+            <p>A custom-domain mailbox turned into a readable JSON API, so automated workflows can receive verification mail and notifications without a human in the loop.</p>
+          </div>
+        </div>
+        <div class="work-item">
+          <span class="k">TOOLS</span>
+          <div>
+            <strong>Research &amp; monitoring CLIs</strong>
+            <p>Command-line tooling that gathers public sources, de-duplicates them and produces short, cited summaries for review.</p>
+          </div>
+        </div>
+        <div class="work-item">
+          <span class="k">ASSIST</span>
+          <div>
+            <strong>Personal assistant prototypes</strong>
+            <p>Experiments in giving a small AI assistant a durable memory, a task queue and a few well-scoped abilities of its own.</p>
+          </div>
+        </div>
+      </div>
+      <p class="note">Public code and notes: <a href="https://github.com/cornersbannock9t" target="_blank" rel="noopener">github.com/cornersbannock9t</a></p>
+    </div>
+  </section>
+
+  <section id="contact" class="alt">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <div class="contact-grid">
+        <div>
+          <p style="font-size:17px;max-width:520px">For questions about the lab, collaboration or a tool you saw here, email is best. We read everything and answer when there is something useful to say.</p>
+          <p class="note">Miya Lab · Osaka, Japan · Founded 2026</p>
+        </div>
+        <div>
+          <div class="contact-box">
+            <div class="label">Email</div>
+            <div class="value"><a href="mailto:team@miya91.dpdns.org">team@miya91.dpdns.org</a></div>
+          </div>
+          <div class="contact-box">
+            <div class="label">GitHub</div>
+            <div class="value"><a href="https://github.com/cornersbannock9t" target="_blank" rel="noopener">cornersbannock9t</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Miya Lab</span>
+    <span>Independent research &amp; software lab · Osaka, Japan</span>
+  </div>
+</footer>
+
+</body>
+</html>
